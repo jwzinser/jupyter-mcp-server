@@ -21,10 +21,18 @@ classifiers = [
   "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "jupyter-kernel-client",
-    "jupyter-nbmodel-client",
-    "mcp[cli]>=1.2.1",
+    "jupyter-kernel-client==0.7.1",
+    "jupyter-nbmodel-client==0.13.0",
+    "mcp[cli]==1.9.4",
+    "datalayer-pycrdt==0.12.17",
 ]
+
+# This branch predates breaking releases of its dependencies (June 2025).
+# Resolve as of that date, and never install pycrdt: datalayer-pycrdt
+# provides the same module and the two conflict.
+[tool.uv]
+exclude-newer = "2025-06-13T00:00:00Z"
+override-dependencies = ["pycrdt ; sys_platform == 'never'"]
 
 [project.optional-dependencies]
 test = ["ipykernel", "jupyter_server>=1.6,<3", "pytest>=7.0"]
